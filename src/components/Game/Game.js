@@ -19,7 +19,6 @@ function Game() {
 
   return (
     <>
-      Put a game here!
       <GuessResults guesses={guesses} />
       <GuessInput handleGuess={handleGuess} />
     </>

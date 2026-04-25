@@ -1,16 +1,14 @@
 import React from 'react';
+import { range } from '../../utils';
+import Guess from '../Guess';
+import { NUM_OF_GUESSES_ALLOWED } from '../../constants';
 
 function GuessResult({ guesses }) {
-  console.log(guesses);
   return (
     <div className="guess-results">
-      {guesses.map((guess) => {
-        return (
-          <p key={crypto.randomUUID()} className="guess">
-            {guess}
-          </p>
-        );
-      })}
+      {range(0, NUM_OF_GUESSES_ALLOWED).map((num) => (
+        <Guess key={num} guess={guesses[num]} />
+      ))}
     </div>
   );
 }
