@@ -2,12 +2,16 @@ import React from 'react';
 import { range } from '../../utils';
 
 function Guess({ guess }) {
-  const letters = guess ? guess.split('') : range(0, 5).map(() => '');
+  const guessResult = guess
+    ? guess
+    : range(0, 5).map(() => ({ letter: '', status: '' }));
 
   return (
     <p className="guess">
-      {letters.map((letter) => (
-        <span className="cell">{letter}</span>
+      {guessResult.map((letter, index) => (
+        <span key={index} className={`cell ${letter.status}`}>
+          {letter.letter}
+        </span>
       ))}
     </p>
   );
