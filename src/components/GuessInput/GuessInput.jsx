@@ -1,6 +1,6 @@
 import React from 'react';
 
-function GuessInput({ handleGuess }) {
+function GuessInput({ handleGuess, disabled }) {
   const [guess, setGuess] = React.useState('');
 
   function handleSubmit(event) {
@@ -16,6 +16,7 @@ function GuessInput({ handleGuess }) {
       <input
         id="guess-input"
         type="text"
+        disabled={disabled}
         value={guess}
         onChange={(event) => setGuess(event.target.value.toUpperCase())}
       />
